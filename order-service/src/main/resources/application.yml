@@ -1,0 +1,18 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: order-service  #微服务名称
+  profiles:
+    active: dev #激活dev环境
+  config:
+    import: "nacos:share-jdbc.yaml"
+  cloud:
+    nacos:
+      #配置nacos注册中心地址
+      server-addr: localhost:8848
+      config:
+        file-extension: yaml
+    sentinel:
+      transport:
+        dashboard: localhost:8090

@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: user-service  #微服务名称
+  profiles:
+      active: dev #激活dev环境
+  #连接数据库的四大信息
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cloud_user?useSSL=false&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    type: com.alibaba.druid.pool.DruidDataSource   #配置连接池
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+
+#mybatis的配置
+mybatis:
+  configuration:
+    #配置驼峰命名的自动映射
+    map-underscore-to-camel-case: true
+    #配置日志的输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 允许 JDBC 支持自动生成主键，需要数据库驱动支持
+    use-generated-keys: true
+    #配置别名包扫描
+  type-aliases-package: com.gmo.pojo
+  # 配置sql映射文件的包扫描
+  mapper-locations: classpath:mappers/*.xml
